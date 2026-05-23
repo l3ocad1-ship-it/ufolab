@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UfoLab — Beyond Time. Beyond This World.</title>
+  <meta name="description" content="UfoLab haute horlogerie — Swiss mechanical precision fused with a cosmic identity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────── */
+    :root {
+      --bg:        #060c17;
+      --surface:   #0b1422;
+      --text:      #f0ede4;
+      --muted:     #5c6a7a;
+      --stroke:    #131d2c;
+      --gold:      #C9A84C;
+      --gold-lt:   #F0D080;
+      --grad:      linear-gradient(90deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+      --fdisplay:  'Cormorant Garamond', serif;
+      --fbody:     'Inter', sans-serif;
+      --overlay-opacity: 0.38;
+    }
+
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--fbody);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { text-decoration: none; }
+    button { font-family: var(--fbody); cursor: pointer; border: none; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--stroke); border-radius: 2px; }
+
+    /* ─── KEYFRAMES ─────────────────────────────────────── */
+    @keyframes scroll-line {
+      0%   { transform: translateY(-100%); opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(260%); opacity: 0; }
+    }
+    @keyframes marquee-left {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes gold-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(201,168,76,0.25); }
+      50%       { box-shadow: 0 0 22px rgba(201,168,76,0.65); }
+    }
+    @keyframes ken-burns {
+      0%   { transform: scale(1)    translate(0, 0); }
+      100% { transform: scale(1.08) translate(-2%, -1%); }
+    }
+
+    /* ─── BENTO GRID ─────────────────────────────────────── */
+    [data-bento-grid] {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    /* ─── LIFESTYLE ──────────────────────────────────────── */
+    [data-lifestyle] { display: flex; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      [data-bento-grid]  { grid-template-columns: 1fr !important; }
+      [data-bento-card]  { grid-column: span 1 !important; height: 58vw !important; min-height: 220px !important; }
+      [data-lifestyle]   { flex-direction: column; }
+      [data-lifestyle] > * { height: 56vw !important; min-height: 220px; }
+      .nav-links          { display: none !important; }
+      .nav-divider        { display: none !important; }
+    }
+    @media (max-width: 600px) {
+      [data-bento-card] { height: 70vw !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>gsap.registerPlugin(ScrollTrigger);</script>
+
+  <!-- Tweak defaults — host rewrites the JSON between the markers -->
+  <script>
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "goldPair": [
+        "#C9A84C",
+        "#F0D080"
+      ],
+      "overlayOpacity": 0.38,
+      "displayFont": "Cormorant Garamond"
+    }/*EDITMODE-END*/;
+  </script>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="components/loading.jsx"></script>
+  <script type="text/babel" src="components/navbar.jsx"></script>
+  <script type="text/babel" src="components/hero.jsx"></script>
+  <script type="text/babel" src="components/collection.jsx"></script>
+  <script type="text/babel" src="components/story.jsx"></script>
+  <script type="text/babel" src="components/lifestyle.jsx"></script>
+  <script type="text/babel" src="components/craftsmanship.jsx"></script>
+  <script type="text/babel" src="components/footer.jsx"></script>
+  <script type="text/babel" src="components/tweaks.jsx"></script>
+  <script type="text/babel" src="components/app.jsx"></script>
+</body>
+</html>
